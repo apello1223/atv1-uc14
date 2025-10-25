@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Filme - Cine Cultura</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Cadastrar Novo Filme</h1>
+            <a th:href="@{/}" class="btn btn-link">← Voltar para a lista</a>
+        </header>
+
+        <div class="form-container">
+            <form th:action="@{/filmes}" th:object="${filme}" method="post">
+                <div class="form-group">
+                    <label for="titulo">Título do Filme:</label>
+                    <input type="text" id="titulo" th:field="*{titulo}" required 
+                           placeholder="Ex: O Poderoso Chefão">
+                </div>
+
+                <div class="form-group">
+                    <label for="genero">Gênero:</label>
+                    <input type="text" id="genero" th:field="*{genero}" required 
+                           placeholder="Ex: Drama, Ação, Comédia">
+                </div>
+
+                <div class="form-group">
+                    <label for="anoLancamento">Ano de Lançamento:</label>
+                    <input type="number" id="anoLancamento" th:field="*{anoLancamento}" required 
+                           min="1900" max="2030" placeholder="Ex: 1999">
+                </div>
+
+                <div class="form-group">
+                    <label for="sinopse">Sinopse:</label>
+                    <textarea id="sinopse" th:field="*{sinopse}" required 
+                              placeholder="Descreva a história do filme..." 
+                              rows="4"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Cadastrar Filme</button>
+                    <a th:href="@{/}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

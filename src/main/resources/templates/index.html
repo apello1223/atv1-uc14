@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine Cultura - Filmes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Cine Cultura</h1>
+            <p>Registre e avalie os filmes que você assistiu!</p>
+        </header>
+
+        <div class="actions">
+            <a th:href="@{/filmes/novo}" class="btn btn-primary">➕ Cadastrar Novo Filme</a>
+        </div>
+
+        <div class="filmes-list">
+            <h2>Filmes Cadastrados</h2>
+            
+            <div th:if="${#lists.isEmpty(filmes)}" class="vazio">
+                <p>Nenhum filme cadastrado ainda.</p>
+                <a th:href="@{/filmes/novo}" class="btn">Seja o primeiro a cadastrar!</a>
+            </div>
+
+            <div th:each="filme : ${filmes}" class="filme-card">
+                <div class="filme-info">
+                    <h3 th:text="${filme.titulo}"></h3>
+                    <p class="genero-ano">
+                        <span th:text="${filme.genero}"></span> • 
+                        <span th:text="${filme.anoLancamento}"></span>
+                    </p>
+                    <p class="sinopse" th:text="${filme.sinopse}"></p>
+                    <p class="analises-count">
+                        <span th:text="${#lists.size(filme.analises)}"></span> 
+                        análise<span th:if="${#lists.size(filme.analises) != 1}">s</span>
+                    </p>
+                </div>
+                <div class="filme-actions">
+                    <a th:href="@{/filmes/{id}(id=${filme.id})}" class="btn btn-secondary">
+                        Ver Detalhes
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

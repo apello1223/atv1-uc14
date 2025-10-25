@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="|${filme.titulo} - Cine Cultura|">Detalhes do Filme</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a th:href="@{/}" class="btn btn-link">← Voltar para a lista</a>
+            <h1 th:text="${filme.titulo}"></h1>
+        </header>
+
+        <div class="filme-detalhes">
+            <div class="filme-header">
+                <div class="filme-info">
+                    <p class="genero-ano">
+                        <strong>Gênero:</strong> <span th:text="${filme.genero}"></span> • 
+                        <strong>Ano:</strong> <span th:text="${filme.anoLancamento}"></span>
+                    </p>
+                    <div class="media-notas" th:if="${mediaNotas > 0}">
+                        <strong>Média das notas:</strong>
+                        <span class="nota" th:text="${#numbers.formatDecimal(mediaNotas, 1, 1)}"></span>/5
+                    </div>
+                </div>
+            </div>
+
+            <div class="sinopse-container">
+                <h3>Sinopse</h3>
+                <p th:text="${filme.sinopse}"></p>
+            </div>
+
+            <div class="analises-section">
+                <div class="analises-header">
+                    <h3>
+                        Análises 
+                        <span th:if="${#lists.size(filme.analises) > 0}">
+                            (<span th:text="${#lists.size(filme.analises)}"></span>)
+                        </span>
+                    </h3>
+                    
+                    <button type="button" class="btn btn-primary" 
+                            onclick="document.getElementById('form-analise').style.display='block'">
+                        ➕ Adicionar Análise
+                    </button>
+                </div>
+
+                <!-- Formulário de Análise (inicialmente escondido) -->
+                <div id="form-analise" class="form-analise" style="display: none;">
+                    <h4>Nova Análise</h4>
+                    <form th:action="@{/filmes/{id}/analises(id=${filme.id})}" 
+                          th:object="${analise}" method="post">
+                        <div class="form-group">
+                            <label for="autor">Seu Nome:</label>
+                            <input type="text" id="autor" th:field="*{autor}" required 
+                                   placeholder="Como você quer ser identificado">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nota">Nota (1-5):</label>
+                            <select id="nota" th:field="*{nota}" required>
+                                <option value="">Selecione uma nota</option>
+                                <option value="1">⭐ 1 - Péssimo</option>
+                                <option value="2">⭐⭐ 2 - Ruim</option>
+                                <option value="3">⭐⭐⭐ 3 - Regular</option>
+                                <option value="4">⭐⭐⭐⭐ 4 - Bom</option>
+                                <option value="5">⭐⭐⭐⭐⭐ 5 - Excelente</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="analise">Sua Análise:</label>
+                            <textarea id="analise" th:field="*{analise}" required 
+                                      placeholder="Compartilhe sua opinião sobre o filme..." 
+                                      rows="4"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Enviar Análise</button>
+                            <button type="button" class="btn btn-secondary" 
+                                    onclick="document.getElementById('form-analise').style.display='none'">
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Lista de Análises -->
+                <div class="analises-list">
+                    <div th:if="${#lists.isEmpty(filme.analises)}" class="vazio">
+                        <p>Nenhuma análise ainda. Seja o primeiro a avaliar!</p>
+                    </div>
+
+                    <div th:each="analise : ${filme.analises}" class="analise-card">
+                        <div class="analise-header">
+                            <strong th:text="${analise.autor}"></strong>
+                            <span class="nota">
+                                <span th:each="i : ${#numbers.sequence(1, 5)}">
+                                    <span th:if="${i <= analise.nota}">⭐</span>
+                                    <span th:if="${i > analise.nota}">☆</span>
+                                </span>
+                                (<span th:text="${analise.nota}"></span>/5)
+                            </span>
+                        </div>
+                        <p class="analise-text" th:text="${analise.analise}"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
